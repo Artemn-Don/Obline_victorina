@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина: Тема Наука</title>
+    <style>
+        :root {
+            --primary-light-blue: #00A3E0;
+            --dark-blue: #006699;
+            --light-blue-bg: #F0F9FF;
+            --text-dark: #0A2540;
+            --white: #ffffff;
+            --gray: #627D98;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        body { background-color: var(--light-blue-bg); color: var(--text-dark); padding: 20px; }
+        
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        header { text-align: center; margin-bottom: 40px; padding: 20px 0; border-bottom: 3px solid var(--primary-light-blue); }
+        
+        header h1 { color: var(--primary-light-blue); font-size: 2.5rem; margin-bottom: 10px; text-transform: uppercase; }
+        
+        header p { color: var(--gray); font-size: 1.1rem; }
+        
+        .back-btn { display: inline-block; margin-bottom: 20px; color: var(--primary-light-blue); text-decoration: none; font-weight: bold; }
+        
+        .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        
+        .quiz-card { background-color: var(--white); border: 2px solid transparent; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 163, 224, 0.1); transition: transform 0.3s, border-color 0.3s; display: flex; flex-direction: column; }
+        
+        .quiz-card:hover { transform: translateY(-5px); border-color: var(--primary-light-blue); }
+        
+        .quiz-image-placeholder { background-color: var(--primary-light-blue); color: var(--white); height: 100px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+        
+        .quiz-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        
+        .quiz-content h3 { margin-bottom: 10px; color: var(--text-dark); font-size: 1.3rem; }
+        
+        .quiz-content p { color: var(--gray); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+        
+        .start-btn { display: block; text-align: center; background-color: var(--primary-light-blue); color: var(--white); text-decoration: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; }
+        
+        .start-btn:hover { background-color: var(--dark-blue); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад до вибору тем</a>
+        <header>
+            <h1>Наука</h1>
+            <p>Світ фізики, хімії та біології</p>
+        </header>
+        <div class="quiz-grid">
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Фізика</h3>
+                    <p>Як працює наш світ</p>
+                    <a href="quiz-space.html" class="start-btn">НУ ПОГНАЛИ</a>
+                </div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Хімія</h3>
+                    <p>Елементи періодичної таблиці та хімічні реакції</p>
+                    <a href="quiz-chemistry.html" class="start-btn">Го</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizTime — Онлайн Вікторини</title>
+    <style>
+        /* Базові налаштування стилів */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #4a148c;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Секція "Головний заклик" */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #7c4dff, #4a148c);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: #ff9100;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 145, 0, 0.4);
+        }
+
+        .btn-main:hover {
+            background-color: #ff6d00;
+        }
+
+        /* Сітка з категоріями вікторин */
+        .categories-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            color: #4a148c;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .quiz-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .quiz-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            border: 2px solid #7c4dff;
+            color: #7c4dff;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card:hover {
+            background-color: #7c4dff;
+            color: white;
+        }
+
+        /* Підвал сайту */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+                .card-red { border-top-color: #FF0000; }
+        .card-red:hover { background: linear-gradient(to bottom, #FFF5F5, white); }
+        .card-red .btn-card { border-color: #FF0000; color: #FF0000; }
+        .card-red .btn-card:hover { background-color: #FF0000; color: white; }
+        
+        /* 2. Географія (Помаранчевий) */
+        .card-orange { border-top-color: #FF7F00; }
+        .card-orange:hover { background: linear-gradient(to bottom, #FFF9F2, white); }
+        .card-orange .btn-card { border-color: #FF7F00; color: #FF7F00; }
+        .card-orange .btn-card:hover { background-color: #FF7F00; color: white; }
+
+        /* 3. Технології (Бурштиновий / Золотий) */
+        .card-yellow { border-top-color: #FFC107; }
+        .card-yellow:hover { background: linear-gradient(to bottom, #FFFDF2, white); }
+        .card-yellow .btn-card { border-color: #FFC107; color: #B38600; }
+        .card-yellow .btn-card:hover { background-color: #FFC107; color: white; }
+
+        /* 4. Спорт (Жовтий) */
+        .card-green { border-top-color: #FFFF00; }
+        .card-green:hover { background: linear-gradient(to bottom, #FFFFF0, white); }
+        .card-green .btn-card { border-color: #CCCC00; color: #999900; }
+        .card-green .btn-card:hover { background-color: #FFFF00; color: #333; border-color: #FFFF00; }
+
+        /* 5. Історія (Зелений) */
+        .card-emerald { border-top-color: #00FF00; }
+        .card-emerald:hover { background: linear-gradient(to bottom, #F2FFF2, white); }
+        .card-emerald .btn-card { border-color: #00CC00; color: #009900; }
+        .card-emerald .btn-card:hover { background-color: #00FF00; color: white; border-color: #00FF00; }
+
+        /* 6. Музика (Бірюзовий / М'ятний) */
+        .card-cyan { border-top-color: #00FFC4; }
+        .card-cyan:hover { background: linear-gradient(to bottom, #F2FFFC, white); }
+        .card-cyan .btn-card { border-color: #00CC9D; color: #008F6E; }
+        .card-cyan .btn-card:hover { background-color: #00FFC4; color: #222; border-color: #00FFC4; }
+
+        /* 7. Наука (Блакитний) */
+        .card-blue { border-top-color: #00FFFF; }
+        .card-blue:hover { background: linear-gradient(to bottom, #F2FFFF, white); }
+        .card-blue .btn-card { border-color: #00CCCC; color: #008B8B; }
+        .card-blue .btn-card:hover { background-color: #00FFFF; color: #222; border-color: #00FFFF; }
+
+        /* 8. Мистецтво та Література (Синій) */
+        .card-indigo { border-top-color: #0000FF; }
+        .card-indigo:hover { background: linear-gradient(to bottom, #F2F2FF, white); }
+        .card-indigo .btn-card { border-color: #0000FF; color: #0000FF; }
+        .card-indigo .btn-card:hover { background-color: #0000FF; color: white; }
+
+        /* 9. Природа та Тварини (Пурпуровий) */
+        .card-purple { border-top-color: #4a148c; }
+        .card-purple:hover { background: linear-gradient(to bottom, #F7F2FC, white); }
+        .card-purple .btn-card { border-color: #4a148c; color: #4a148c; }
+        .card-purple .btn-card:hover { background-color: #4a148c; color: white; }
+
+        /* 10. Кулінарія (Фіолетовий) */
+        .card-pink { border-top-color: #8B00FF; }
+        .card-pink:hover { background: linear-gradient(to bottom, #F9F2FF, white); }
+        .card-pink .btn-card { border-color: #8B00FF; color: #8B00FF; }
+        .card-pink .btn-card:hover { background-color: #8B00FF; color: white; }
+
+        /* 11. Відеоігри (Рожевий) */
+        .card-coral { border-top-color: #FF00FF; }
+        .card-coral:hover { background: linear-gradient(to bottom, #FFF2FF, white); }
+        .card-coral .btn-card { border-color: #FF00FF; color: #FF00FF; }
+        .card-coral .btn-card:hover { background-color: #FF00FF; color: white; }
+
+        /* 12. Поп-культура та Меми (Кораловий) */
+        .card-gold { border-top-color: #FF6B6B; }
+        .card-gold:hover { background: linear-gradient(to bottom, #FFF2F2, white); }
+        .card-gold .btn-card { border-color: #FF6B6B; color: #FF6B6B; }
+        .card-gold .btn-card:hover { background-color: #FF6B6B; color: white; }
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <div class="container">
+            <h1>Quizbler</h1>
+            <p class="tagline">Перевірка твоїх знань і навичок бананчік</p>
+        </div>
+    </header>
+
+    <!-- Головний банер -->
+    <section class="hero">
+        <div class="container">
+            <h2>Готовий перевірити свої знання бананан?</h2>
+            <p>Все шо хочеш банан</p>
+        </div>
+    </section>
+
+    <!-- Секція категорій -->
+    <main class="container" id="categories">
+        <h2 class="categories-title">Обери тему вікторини</h2>
+        
+        <div class="quiz-grid">
+            <!-- Картка 1 -->
+            <div class="quiz-card">
+                <h3>Кіно та Серіали</h3>
+                <p>Вгадай фільм за кадром або цитатою. Тест для справжніх кіноманів.</p>
+                <a href="films.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 2 -->
+            <div class="quiz-card">
+                <h3>Географія</h3>
+                <p>Прапори, столиці та дивовижні місця нашої планети. Перевіримо твої горизонти?</p>
+                <a href="geography.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 3 -->
+            <div class="quiz-card">
+                <h3>Технології</h3>
+                <p>Питання про гаджети, історію інтернету та основи програмування для гіків.</p>
+                <a href="technology.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 4 -->
+            <div class="quiz-card">
+                <h3>Спорт</h3>
+                <p>Олімпійські ігри, легендарні футболісти та світові рекорди в одному місці.</p>
+                <a href="sports.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 5 -->
+            <div class="quiz-card">
+                <h3>Історія</h3>
+                <p>Подорож крізь віки: від Стародавнього Єгипту до ключових подій сучасності.</p>
+                <a href="history.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 6 -->
+            <div class="quiz-card">
+                <h3>Музика</h3>
+                <p>Вгадай виконавця, трек чи рок-хіт. Перевірка твого музичного слуху та пам'яті.</p>
+                <a href="music.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 7 -->
+            <div class="quiz-card">
+                <h3>Наука</h3>
+                <p>Цікаві факти про хімічні елементи, закони фізики та таємниці всесвіту.</p>
+                <a href="science.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 8 -->
+            <div class="quiz-card">
+                <h3>Мистецтво та Література</h3>
+                <p>Шедеври живопису, видатні письменники та класичні поетичні твори.</p>
+                <a href="arts.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 9 -->
+            <div class="quiz-card">
+                <h3>Природа та Тварини</h3>
+                <p>Дивовижні факти про фауну нашої планети та приховані суперсили тварин.</p>
+                <a href="nature.html" class="btn-card">Грати</a>
+            </div>
+
+            <!-- Картка 10 -->
+            <div class="quiz-card">
+                <h3>Кулінарія</h3>
+                <p>Традиційні страви народів світу, секрети шеф-кухарів та історія походження їжі.</p>
+                <a href="cuisine.html" class="btn-card">Грати</a>
+            </div>
+              <!-- Картка 11 -->
+            <div class="quiz-card">
+                <h3>Відеоігри</h3>
+                <p>Від ретро-класики до сучасних шедеврів. Перевір свої знання кібервсесвіту та геймдизайну.</p>
+                <a href="games.html" class="btn-card">Грати</a>
+            </div>
+              <!-- Картка 12 -->
+            <div class="quiz-card">
+                <h3>Поп-культура та Меми</h3>
+                <p>Головні тренди інтернету, вірусні відео та культові меми. Чи тримаєш ти руку на пульсі?</p>
+                <a href="mems.html" class="btn-card">Грати</a>
+            </div>
+        </div>
+
+    </main>
+    <!-- Підвал -->
+     <footer>
+        <h1>Вікторина Зроблена мною : Михайлюком Артемом</h1>
+        <p>Усе що хотів . Усе вже зробив</p>
+     </footer>
+</body>
+</html>

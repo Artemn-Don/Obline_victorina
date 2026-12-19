@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина: Художнє мистецтво та живопис</title>
+    <style>
+        :root {
+            --primary-art: #C05621;
+            --dark-art: #7B341E;
+            --light-art: #FFFAF0;
+            --text-dark: #2D1A12;
+            --white: #ffffff;
+            --gray: #6B5349;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-art);
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-art);
+        }
+
+        header h1 {
+            color: var(--primary-art);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-art);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--dark-art);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .quiz-card {
+            background-color: var(--white);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(192, 86, 33, 0.12);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-art);
+        }
+
+        .quiz-image-placeholder {
+            background-color: var(--primary-art);
+            color: var(--white);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+        }
+
+        .quiz-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .quiz-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+        }
+
+        .quiz-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .start-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-art);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .start-btn:hover {
+            background-color: var(--dark-art);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад до вибору тем</a>
+        
+        <header>
+            <h1>Художнє мистецтво</h1>
+            <p>Світ полотен, графіки, художніх стилів та видатних майстрів пензля</p>
+        </header>
+
+        <div class="quiz-grid">
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Да Вінчі та інші</h3>
+                    <p>Від Мони Лізи до Зоряної ночі вгадайте шедевр світового живопису та його автора</p>
+                    <a href="quiz-paintings.html" class="start-btn">Почати вікторину</a>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Стилі та техніки малювання</h3>
+                    <p>Акварель олія пастель імпресіонізм чи кубізм — чи знаєте ви теорію малюнка</p>
+                    <a href="quiz-styles.html" class="start-btn">Почати вікторину</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

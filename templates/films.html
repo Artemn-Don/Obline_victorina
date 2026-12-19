@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вікторина: Тема Фільми</title>
+  <style>
+    :root {
+      --primary-red: #B22222;
+      --dark-red: #7A1414;
+      --light-red: #FDF4F4;
+      --text-dark: #2B0808;
+      --white: #ffffff;
+      --gray: #694949;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light-red);
+      color: var(--text-dark);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px 0;
+      border-bottom: 3px solid var(--primary-red);
+    }
+
+    header h1 {
+      color: var(--primary-red);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--primary-red);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover {
+      color: var(--dark-red);
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .quiz-card {
+      background-color: var(--white);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(178, 34, 34, 0.12);
+      transition: transform 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-red);
+    }
+
+    .quiz-image-placeholder {
+      background-color: var(--primary-red);
+      color: var(--white);
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .quiz-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .quiz-content h3 {
+      margin-bottom: 10px;
+      color: var(--text-dark);
+      font-size: 1.3rem;
+    }
+
+    .quiz-content p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .start-btn {
+      display: block;
+      text-align: center;
+      background-color: var(--primary-red);
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .start-btn:hover {
+      background-color: var(--dark-red);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← Назад до вибору тем</a>
+
+    <header>
+      <h1>Фільми</h1>
+      <p>Легендарні стрічки, культові цитати та магія великого екрана</p>
+    </header>
+
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-image-placeholder"></div>
+        <div class="quiz-content">
+          <h3>Класика та блокбастери</h3>
+          <p>Перевірте, наскільки добре ви знаєте оскароносні шедеври, фантастику та пригоди.</p>
+          <a href="quiz-blockbusters.html" class="start-btn">Почати вікторину</a>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-image-placeholder"></div>
+        <div class="quiz-content">
+          <h3>Вгадай фільм за кадром і цитатою</h3>
+          <p>Спробуйте впізнати улюблене кіно за відомими фразами героїв та культовими сценами.</p>
+          <a href="quiz-movie-quotes.html" class="start-btn">Почати вікторину</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

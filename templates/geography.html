@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина: Тема Географія</title>
+    <style>
+        :root {
+            --primary-green: #2e7d32; /* Акуратний зелений */
+            --dark-green: #1b5e20;
+            --light-green: #f1f8e9;
+            --text-dark: #1b1f1b;
+            --white: #ffffff;
+            --gray: #616161;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-green);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-green);
+        }
+
+        header h1 {
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: var(--dark-green);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .quiz-card {
+            background-color: var(--white);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.08);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        /* ОНОВЛЕНО: Акуратний та зменшений блок для іконки */
+        .quiz-image-placeholder {
+            background-color: var(--primary-green);
+            color: var(--white);
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .quiz-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .quiz-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+        }
+
+        .quiz-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .start-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .start-btn:hover {
+            background-color: var(--dark-green);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад до вибору тем</a>
+
+        <header>
+            <h1>Географія</h1>
+            <p>Кмон май френд ю гот зіс</p>
+        </header>
+
+        <div class="quiz-grid">
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Столиці Країн</h3>
+                    <p>Країна та її столиця ітс сімпл</p>
+                    <a href="quiz-capitals.html" class="start-btn">Почати вікторину</a>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Дива Природи</h3>
+                    <p>Наша неплоска Земля</p>
+                    <a href="quiz-nature-wonders.html" class="start-btn">Стартувати вікторину</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

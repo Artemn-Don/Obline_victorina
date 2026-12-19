@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина: Тема Спорт</title>
+    <style>
+        :root {
+            --primary-orange: #ff6b00; /* Яскравий помаранчевий */
+            --dark-orange: #e05e00;
+            --light-orange: #fff4ed;
+            --text-dark: #222222;
+            --white: #ffffff;
+            --gray: #777777;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-orange);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-orange);
+        }
+
+        header h1 {
+            color: var(--primary-orange);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--dark-orange);
+        }
+
+        /* Сітка з картками вікторин */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .quiz-card {
+            background-color: var(--white);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+        }
+
+        .quiz-image-placeholder {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+        }
+
+        .quiz-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .quiz-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 1.3rem;
+        }
+
+        .quiz-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .start-btn {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .start-btn:hover {
+            background-color: var(--dark-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Посилання на головну сторінку -->
+        <a href="index.html" class="back-btn">← Назад до вибору тем</a>
+
+        <header>
+            <h1>Спорт</h1>
+            <p>Визначтеся з вікториною та перевірте свої знання про рекорди та видатних атлетів</p>
+        </header>
+
+        <!-- Список вікторин цієї теми -->
+        <div class="quiz-grid">
+            
+            <!-- Картка 1: Футбол -->
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Футбол</h3>
+                    <p>Питання про чемпіонів світу, легендарних гравців та історію найпопулярнішої гри на планеті Земля.</p>
+                    <a href="quiz-football.html" class="start-btn">Летс го</a>
+                </div>
+            </div>
+
+            <!-- Картка 2: Олімпійські ігри -->
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Олімпійська історія</h3>
+                    <p>Де зародилися Олімпійські Ігри та які рекорди ввійшли в їхню історію</p>
+                    <a href="quiz-olympics.html" class="start-btn">Алоха</a>
+                </div>
+            </div>
+
+            <!-- Картка 3: Автоспорт -->
+            <div class="quiz-card">
+                <div class="quiz-image-placeholder"></div>
+                <div class="quiz-content">
+                    <h3>Формула 1</h3>
+                    <p>Вікторина для фанатів формули, легендарних болідів і їх автогонщиків.</p>
+                    <a href="quiz-racing.html" class="start-btn">Поїхали</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
